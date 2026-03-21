@@ -54,6 +54,7 @@ def summarise_articles(articles):
         articles_text += f"Source: {article['source']}\n"
         articles_text += f"title: {article['title']}\n"
         articles_text += f"summary: {article['summary']}\n"
+        articles_text += f"Link: {article['link']}\n"
         articles_text += f"---\n"
 
     system_prompt = """You are a sharp, concise tech and AI analyst.
@@ -70,6 +71,9 @@ def summarise_articles(articles):
     - Be direct, no fluff
     - Plain English, no jargon
     - If a story is not interesting, skip it
+    - Always reference the source name when mentioning a story. 
+    Example: "(TechCrunch)" or "(ArXiv)" at the end of each point.
+     - After each story include the link in this format: [Read more](url)
 """
 
     response = client.chat.completions.create(
@@ -144,11 +148,4 @@ def run_pipeline():
         print(f"Pipeline failed: {e}")
 
 if __name__ == "__main__":
-    print("Scheduler started — digest will run at 07:00 daily")
-    print("Press Ctrl+C to stop")
-    
-    schedule.every().day.at("07:00").do(run_pipeline)
-    
-    while True:
-        schedule.run_pending()
-        time.sleep(60)
+    run_pipeline()

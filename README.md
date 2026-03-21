@@ -9,7 +9,9 @@ clean formatted digest every morning.
   VentureBeat, and ArXiv
 - Summarises 25 articles into a structured digest using OpenAI API
 - Formats the digest as a clean HTML email
+- Includes source attribution and clickable links back to every original article
 - Sends it to your inbox automatically every morning at 7am
+
 
 ## Tech stack
 - Python 3.13
