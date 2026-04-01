@@ -17,9 +17,9 @@ clean formatted digest every morning.
 - Python 3.13
 - OpenAI API (gpt-4o-mini)
 - feedparser — RSS feed parsing
-- smtplib — email delivery
-- schedule — task automation
-- python-dotenv — secure API key management
+- smtplib : email delivery
+- schedule : task automation
+- python-dotenv : secure API key management
 
 ## Setup
 1. Clone the repo
